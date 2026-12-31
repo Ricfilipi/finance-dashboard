@@ -1,0 +1,16 @@
+{
+  "name": "finance-dashboard",
+  "version": "1.0.0",
+  "description": "Personal finance dashboard demo with local SQLite persistence",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test test/*.test.ts",
+    "test:browser": "node test/browser-smoke.mjs"
+  },
+  "license": "MIT"
+}
