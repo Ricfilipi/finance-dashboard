@@ -1,5 +1,11 @@
 # Fluxo — Dashboard de finanças pessoais
 
+<!-- real-dashboard-screenshot:start -->
+![Fluxo — dashboard financeiro](docs/dashboard.png)
+
+Interface real — dados fictícios de demonstração, capturados da aplicação em execução.
+<!-- real-dashboard-screenshot:end -->
+
 > Aplicação full-stack de portfólio para acompanhar receitas, despesas, metas e fluxo de caixa. Uma interface responsiva, dados persistentes em SQLite e uma API pequena, sem dependências externas em produção.
 
 **Stack:** Node.js 24 • TypeScript • SQLite (node:sqlite) • HTML/CSS • JavaScript (ES modules) • Node Test Runner
