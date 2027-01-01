@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b27">
+<title>Fluxo · Controle financeiro</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a href="#overview" class="brand" aria-label="Fluxo início"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 23 13 10l5 7 9-13M19 4h8v8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>fluxo<span class="brand-dot">.</span><small>GESTÃO FINANCEIRA</small></span></a>
+      <p class="nav-label">ESPAÇO DE TRABALHO</p>
+      <nav id="nav" class="nav">
+        <button data-view="overview" class="nav-btn active"><span data-icon="overview"></span>Visão geral</button>
+        <button data-view="transactions" class="nav-btn"><span data-icon="transactions"></span>Lançamentos</button>
+        <button data-view="goals" class="nav-btn"><span data-icon="goals"></span>Metas</button>
+        <button data-view="categories" class="nav-btn"><span data-icon="categories"></span>Categorias</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="demo-info"><span class="demo-badge">DEMONSTRAÇÃO</span><p>Dados fictícios. Alterações ficam apenas neste navegador. Não insira dados financeiros reais.</p></div>
+        <div class="profile"><span class="avatar">F</span><div><strong>Minha conta</strong><small>Demo no navegador</small></div></div>
+      </div>
+    </aside>
+    <main id="main">
+      <header class="topbar"><div><span class="eyebrow" id="sectionLabel">MEU PAINEL</span><h1 id="viewTitle">Visão geral</h1></div><div class="header-actions"><button class="button outline" id="exportBtn"><span data-icon="download"></span><span>Exportar CSV</span></button><button class="button primary" id="newTx"><span data-icon="plus"></span><span>Novo lançamento</span></button></div></header>
+      <p class="demo-notice" role="note">Demonstração interativa: dados fictícios; alterações ficam neste navegador. Não insira dados financeiros reais.</p><section class="filterbar" id="filterbar" aria-label="Filtros por período">
+        <div class="filtertext"><span data-icon="calendar"></span><strong>Período</strong></div>
+        <div class="quickfilters" aria-label="Períodos rápidos"><button data-period="month">Mês atual</button><button data-period="quarter">3 meses</button><button data-period="six" class="active">6 meses</button><button data-period="year">Ano</button><button data-period="all">Tudo</button></div>
+        <div class="dates"><label for="fromDate" class="sr-only">Data inicial</label><input id="fromDate" type="date"><span>até</span><label for="toDate" class="sr-only">Data final</label><input id="toDate" type="date"><button class="button outline compact" id="applyDates">Aplicar</button></div>
+      </section>
+      <div id="app" aria-live="polite"><div class="loading">Carregando seu painel…</div></div>
+      <footer>Fluxo • Demonstração pública com dados fictícios · Alterações apenas neste navegador · Não insira dados reais</footer>
+    </main>
+  </div>
+  <dialog id="editor" aria-labelledby="editorTitle">
+    <form id="editorForm">
+      <div class="dialog-head"><div><span class="eyebrow">FLUXO</span><h2 id="editorTitle"></h2></div><button type="button" class="icon-btn" id="closeDialog" aria-label="Fechar">×</button></div>
+      <div id="formFields"></div>
+      <p id="formError" role="alert" class="form-error"></p>
+      <div class="dialog-actions"><button type="button" id="cancelDialog" class="button outline">Cancelar</button><button class="button primary" type="submit" id="saveBtn">Salvar</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle"><form method="dialog" class="confirm-form"><h2 id="confirmTitle">Excluir registro?</h2><p id="confirmText"></p><div class="dialog-actions"><button class="button outline" value="cancel">Cancelar</button><button class="button danger" value="confirm">Excluir</button></div></form></dialog>
+  <div id="toast" role="status" aria-live="polite" class="toast"></div>
+</body>
+</html>
