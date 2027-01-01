@@ -12,6 +12,12 @@ Interface real — dados fictícios de demonstração, capturados da aplicação
 
 [Português](#português) · [English](#english) · [API](#api)
 
+**Demo online / Live demo:** [Abrir Fluxo / Open Fluxo](https://ricfilipi.github.io/finance-dashboard/)
+
+A demo online usa os mesmos componentes de interface e dados fictícios, com operações de cadastro, edição, filtros, metas, categorias e CSV no navegador. As alterações ficam no armazenamento local do navegador (ou apenas na sessão se indisponível), não usam SQLite ou servidor remoto e não são sincronizadas. Não insira dados financeiros reais. Para testar a versão full-stack, siga as instruções locais abaixo.
+
+The hosted demo uses the same UI and synthetic data, with client-side CRUD, filters, goals, categories and CSV. Changes are stored in your browser only (or the current session if storage is unavailable). No remote API or SQLite; please do not enter real financial information. For the full-stack app, follow the local instructions below.
+
 ## Português
 
 ### O projeto
@@ -60,6 +66,8 @@ O modo sem seed mantém as categorias padrão, mas não cria lançamentos nem me
 
 ### Testes
 
+Para regenerar os arquivos estáticos da demonstração após alterar a interface, execute `node scripts/build-demo.mjs` e versione o resultado em `docs/`. O adaptador `docs/demo-api.js` é testado pela suíte nativa.
+
 ```bash
 npm test
 ```
@@ -106,6 +114,9 @@ Se já tiver uma instalação funcional do Chromium, pode indicar o binário com
 src/
   server.ts           API HTTP, rotas e arquivos estáticos
   store.ts            SQLite, dados iniciais e regras de domínio
+docs/               demo estática publicada no GitHub Pages
+scripts/
+  build-demo.mjs       regenera a interface da demo a partir de public/
 public/
   index.html          estrutura acessível da aplicação
   app.js              interfaces e ações de usuário
