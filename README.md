@@ -1,5 +1,7 @@
 # Fluxo — Dashboard de finanças pessoais
 
+[![Abrir a demo online](https://img.shields.io/badge/%E2%96%B6%20Abrir%20a%20demo%20online-clique%20aqui-2ea44f?style=for-the-badge)](https://ricfilipi.github.io/finance-dashboard/)
+
 <!-- real-dashboard-screenshot:start -->
 ![Fluxo — dashboard financeiro](docs/dashboard.png)
 
@@ -44,7 +46,7 @@ Requisitos: Node.js **24 ou superior**. Não é preciso instalar bibliotecas par
 npm start
 ```
 
-Abra <http://127.0.0.1:3000>. Se quiser utilizar outra porta:
+Abra `http://127.0.0.1:3000` (só no seu computador). Se quiser utilizar outra porta:
 
 ```bash
 PORT=3100 npm start
@@ -143,7 +145,7 @@ Fluxo is a full-stack personal finance portfolio demo. A responsive dashboard su
 
 ### Run locally
 
-With Node.js 24+, run `npm start` and open <http://127.0.0.1:3000>. There are no runtime package dependencies. The first startup creates a demo database at `data/finance.sqlite`; `DB_PATH` selects an alternate path. Use `SEED=0` with a **new** database to start without example transactions and goals.
+With Node.js 24+, run `npm start` and open `http://127.0.0.1:3000` (your computer only). There are no runtime package dependencies. The first startup creates a demo database at `data/finance.sqlite`; `DB_PATH` selects an alternate path. Use `SEED=0` with a **new** database to start without example transactions and goals.
 
 Run `npm test` for six native unit and HTTP integration tests. For optional browser smoke testing, install Playwright (commands above). The smoke test covers browser interaction, exports, and responsive layout; browser execution was unavailable in the development environment. The native tests passed.
 
